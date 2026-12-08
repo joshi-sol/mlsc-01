@@ -6,6 +6,7 @@ def fitness(x):
 
 # generating initial population
 population = [random.randint(0 , 31) for _ in range(6)]
+overall_best = None
 
 #Genetic Algorithm
 for generation in range(20):
@@ -28,7 +29,11 @@ for generation in range(20):
     # next generation
     population = parents + [child] + [random.randint(0 , 31) for _ in range(3)]
 
-best = max(population , key = fitness)
+    best = max(population, key=fitness)
+    if overall_best is None or fitness(best) > fitness(overall_best):
+        overall_best = best
 
-print(f"Best x : {best}")
-print(f"Maximum fitness : {fitness(best)}")
+    print(f"Generation {generation + 1}: Best fitness = {fitness(best)} (x = {best})")
+
+print(f"\nOverall best x: {overall_best}")
+print(f"Overall best fitness: {fitness(overall_best)}")
