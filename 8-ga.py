@@ -1,4 +1,5 @@
 import random
+import matplotlib.pyplot as plt
 
 # fitness fucntion 
 def fitness(x):
@@ -7,6 +8,8 @@ def fitness(x):
 # generating initial population
 population = [random.randint(0 , 31) for _ in range(6)]
 overall_best = None
+best_fitness_by_generation = []
+average_fitness_by_generation = []
 
 #Genetic Algorithm
 for generation in range(20):
@@ -30,6 +33,9 @@ for generation in range(20):
     population = parents + [child] + [random.randint(0 , 31) for _ in range(3)]
 
     best = max(population, key=fitness)
+    fitness_values = [fitness(x) for x in population]
+    best_fitness_by_generation.append(fitness(best))
+    average_fitness_by_generation.append(sum(fitness_values) / len(fitness_values))
     if overall_best is None or fitness(best) > fitness(overall_best):
         overall_best = best
 
@@ -37,3 +43,14 @@ for generation in range(20):
 
 print(f"\nOverall best x: {overall_best}")
 print(f"Overall best fitness: {fitness(overall_best)}")
+
+generations = range(1, len(best_fitness_by_generation) + 1)
+plt.plot(generations, best_fitness_by_generation, marker="o", label="Best fitness")
+plt.plot(generations, average_fitness_by_generation, marker="o", label="Average fitness")
+plt.xlabel("Generation")
+plt.ylabel("Fitness")
+plt.title("Genetic Algorithm Convergence")
+plt.legend()
+plt.grid(True)
+plt.show()
+ 
